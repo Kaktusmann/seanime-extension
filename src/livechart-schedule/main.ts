@@ -212,12 +212,12 @@ function init() {
             if (!chosen) return null
 
             if (chosen.nextEpisodeDate != null && chosen.nextEpisodeNumber != null) {
+                const t = new Date(chosen.nextEpisodeDate).getTime()
                 const matchesExactly = chosen.nextEpisodeNumber === anilistEpisodeNumber
-                const isEarlierAndAllowed = allowEarlierEpisodeOverride && chosen.nextEpisodeNumber < anilistEpisodeNumber
-                if (matchesExactly || isEarlierAndAllowed) {
-                    const t = new Date(chosen.nextEpisodeDate).getTime()
-                    if (!isNaN(t)) return { episode: chosen.nextEpisodeNumber, seconds: Math.floor(t / 1000) }
-                }
+                // LiveChart keeps a just-released episode as "next" for hours after it airs;
+                // rolling AniList back to it then would mark an aired episode as unaired.
+                const isEarlierAndUpcoming = allowEarlierEpisodeOverride && chosen.nextEpisodeNumber < anilistEpisodeNumber && t > Date.now()
+                if (!isNaN(t) && (matchesExactly || isEarlierAndUpcoming)) return { episode: chosen.nextEpisodeNumber, seconds: Math.floor(t / 1000) }
             }
 
             if (!chosen.isJapan && rawSeconds != null) {
@@ -334,12 +334,12 @@ function init() {
             if (!chosen) return null
 
             if (chosen.nextEpisodeDate != null && chosen.nextEpisodeNumber != null) {
+                const t = new Date(chosen.nextEpisodeDate).getTime()
                 const matchesExactly = chosen.nextEpisodeNumber === anilistEpisodeNumber
-                const isEarlierAndAllowed = allowEarlierEpisodeOverride && chosen.nextEpisodeNumber < anilistEpisodeNumber
-                if (matchesExactly || isEarlierAndAllowed) {
-                    const t = new Date(chosen.nextEpisodeDate).getTime()
-                    if (!isNaN(t)) return { episode: chosen.nextEpisodeNumber, seconds: Math.floor(t / 1000) }
-                }
+                // LiveChart keeps a just-released episode as "next" for hours after it airs;
+                // rolling AniList back to it then would mark an aired episode as unaired.
+                const isEarlierAndUpcoming = allowEarlierEpisodeOverride && chosen.nextEpisodeNumber < anilistEpisodeNumber && t > Date.now()
+                if (!isNaN(t) && (matchesExactly || isEarlierAndUpcoming)) return { episode: chosen.nextEpisodeNumber, seconds: Math.floor(t / 1000) }
             }
 
             if (!chosen.isJapan && rawSeconds != null) {
@@ -444,12 +444,12 @@ function init() {
             if (!chosen) return null
 
             if (chosen.nextEpisodeDate != null && chosen.nextEpisodeNumber != null) {
+                const t = new Date(chosen.nextEpisodeDate).getTime()
                 const matchesExactly = chosen.nextEpisodeNumber === anilistEpisodeNumber
-                const isEarlierAndAllowed = allowEarlierEpisodeOverride && chosen.nextEpisodeNumber < anilistEpisodeNumber
-                if (matchesExactly || isEarlierAndAllowed) {
-                    const t = new Date(chosen.nextEpisodeDate).getTime()
-                    if (!isNaN(t)) return { episode: chosen.nextEpisodeNumber, seconds: Math.floor(t / 1000) }
-                }
+                // LiveChart keeps a just-released episode as "next" for hours after it airs;
+                // rolling AniList back to it then would mark an aired episode as unaired.
+                const isEarlierAndUpcoming = allowEarlierEpisodeOverride && chosen.nextEpisodeNumber < anilistEpisodeNumber && t > Date.now()
+                if (!isNaN(t) && (matchesExactly || isEarlierAndUpcoming)) return { episode: chosen.nextEpisodeNumber, seconds: Math.floor(t / 1000) }
             }
 
             if (!chosen.isJapan && rawSeconds != null) {
